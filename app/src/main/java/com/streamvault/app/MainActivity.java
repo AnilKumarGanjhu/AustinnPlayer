@@ -13,6 +13,7 @@ import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
+import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 
 import androidx.webkit.WebViewAssetLoader;
@@ -63,9 +64,7 @@ public class MainActivity extends Activity {
         settings.setBuiltInZoomControls(false);
         settings.setDisplayZoomControls(false);
 
-        webView.setWebViewClient(new WebViewClientCompat());
-
-        webView.setWebViewClient(new androidx.webkit.WebViewClientCompat() {
+        webView.setWebViewClient(new WebViewClient() {
 
             @Override
             public WebResourceResponse shouldInterceptRequest(
@@ -74,16 +73,6 @@ public class MainActivity extends Activity {
 
                 return assetLoader.shouldInterceptRequest(
                         request.getUrl()
-                );
-            }
-
-            @Override
-            public WebResourceResponse shouldInterceptRequest(
-                    WebView view,
-                    String url) {
-
-                return assetLoader.shouldInterceptRequest(
-                        Uri.parse(url)
                 );
             }
         });
@@ -120,7 +109,9 @@ public class MainActivity extends Activity {
 
             } catch (Exception e) {
 
+                pendingFileCallback.onReceiveValue(null);
                 pendingFileCallback = null;
+
                 return false;
             }
 
