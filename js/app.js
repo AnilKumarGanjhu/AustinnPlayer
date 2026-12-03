@@ -1,6 +1,7 @@
 import { $, $$, loadPrefs, savePrefs, toast, debounce } from './utils.js';
 import { initPlayer, openFilesAsQueue, openVideoById, toggleFullscreen, toggleTheater } from './player.js';
 import { initMediaLibrary, refresh, card, renderStats, renderFolders, wireFolderViews } from './media-library.js';
+import { initPWA } from './pwa.js';
 import { initPlaylistManager, openModal, closeModal } from './playlist.js';
 import { initSettings } from './settings.js';
 import { initKeyboardShortcuts } from './keyboard-shortcuts.js';
@@ -224,6 +225,7 @@ async function boot() {
   initSettings();
   await initMediaLibrary();
   wireFolderViews();
+  initPWA();
   await refresh();
   navigate('home');
   // Icon-only buttons get their tooltip as an accessible name for screen readers.

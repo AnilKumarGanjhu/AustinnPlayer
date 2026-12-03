@@ -71,6 +71,13 @@ The media tests need `ffmpeg` on your PATH to create a short test video. Without
 - **Remove from library** removes a folder's videos from the app only. Your files on disk are not deleted.
 - The list is flat: each sub-folder appears with its full path. A nested tree view is not available yet.
 
+## Install on Android (PWA)
+
+- Open the site in Chrome on your phone, then choose **Install app** (or **Add to Home screen**). It opens full-screen like a normal app.
+- After the first visit the app works offline. Your library and videos are kept on the phone.
+- Updates: each deploy gets a new build ID. The app shows "A new version is ready" and updates after you close and reopen it.
+- The deploy workflow stamps the build ID (`__BUILD_ID__`) into `sw.js` and `index.html`. Locally it stays as the literal placeholder, which is fine for development.
+
 ## Run locally
 
 ```bash

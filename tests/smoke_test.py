@@ -284,6 +284,30 @@ def test_folder_import_groups_by_folder(browser):
     ctx.close()
 
 
+
+def test_works_offline_after_first_visit(browser):
+    ctx = browser.new_context(viewport={"width": 1280, "height": 720})
+    pg = ctx.new_page()
+    errors = []
+    pg.on("pageerror", lambda e: errors.append(str(e)))
+    pg.goto(URL)
+    pg.evaluate("indexedDB.deleteDatabase('streamvault')")
+    pg.reload()
+    pg.evaluate("navigator.serviceWorker.ready.then(() => true)")
+    pg.wait_for_timeout(2000)                      # service worker installs and caches our files
+    pg.reload()                                    # this load is controlled by the service worker
+    pg.wait_for_timeout(800)
+    ctx.set_offline(True)
+    pg.reload()
+    pg.wait_for_timeout(1000)
+    assert pg.evaluate("document.querySelector('[data-nav=\"folders\"]') !== null"), "page did not load offline"
+    assert pg.evaluate("document.fonts.check('900 16px \"Font Awesome 6 Free\"')"), "icon font missing offline"
+    pg.evaluate("document.querySelector('[data-nav=\"folders\"]').click()")
+    assert pg.evaluate("!document.getElementById('view-folders').hidden"), "scripts did not run offline"
+    assert not errors, errors
+    ctx.close()
+
+
 ANDROID_UA = ("Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 "
               "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
 
