@@ -1,3 +1,4 @@
+
 name: Build AustinnPlayer
 
 on:
@@ -6,6 +7,9 @@ on:
       - main
       - master
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -23,20 +27,33 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
-        with:
-          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
 
-      - name: Setup Gradle
+      - name: Install Android SDK Packages
+        run: |
+          sdkmanager "platform-tools" \
+            "platforms;android-35" \
+            "build-tools;35.0.0"
+
+      - name: Setup Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
 
-      - name: Grant execute permission for gradlew
-        run: chmod +x gradlew
+      - name: Verify Gradle
+        run: gradle --version
 
       - name: Build APK
-        run: ./gradlew assembleDebug --no-daemon
+        run: gradle assembleDebug --no-daemon
+
+      - name: Check APK
+        run: |
+          find . -type f \
+            -path "*/build/outputs/apk/debug/*.apk"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: VideoPlayer
-          path: app/build/outputs/apk/debug/AustinnPlayer.apk
+          name: AustinnPlayer-APK
+          path: '**/build/outputs/apk/debug/*.apk'
+          if-no-files-found: error
+          retention-days: 30
