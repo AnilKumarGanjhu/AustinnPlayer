@@ -323,6 +323,19 @@ def test_warns_when_file_has_no_decodable_audio(browser):
     p.close()
 
 
+
+def test_volume_slider_can_boost_above_100(browser):
+    if not VIDEO: return "skipped (no ffmpeg)"
+    p = Page(browser)
+    p.open_video()
+    pg = p.page
+    pg.evaluate("const s = document.getElementById('volumeSlider'); s.value = 1.5; s.dispatchEvent(new Event('input'))")
+    pg.wait_for_timeout(200)
+    value = float(pg.evaluate("document.getElementById('volumeSlider').value"))
+    assert abs(value - 1.5) < 0.01, f"slider snapped back to {value}"
+    p.close()
+
+
 ANDROID_UA = ("Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 "
               "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
 

@@ -120,7 +120,8 @@ function bindControls() {
   els.back5.onclick = () => v.currentTime = Math.max(0, v.currentTime - 5);
   els.fwd5.onclick = () => v.currentTime = Math.min(v.duration || 0, v.currentTime + 5);
   els.mute.onclick = () => toggleMute();
-  els.vol.oninput = e => { setMuted(false); setVolumeLevel(+e.target.value); };
+  // Read the slider value first: changing the mute state fires an event that resets the slider to the current level.
+  els.vol.oninput = e => { const level = +e.target.value; setMuted(false); setVolumeLevel(level); };
   els.fullscreen.onclick = toggleFullscreen;
   els.pip.onclick = async () => {
     try {

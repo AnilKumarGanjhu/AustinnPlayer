@@ -20,6 +20,9 @@ let enabled = true;
 let boost = 1;        // gain above 1.0 (volume up to 200%)
 let level = 1;        // master volume 0..2, as shown on the slider
 let muted = false;
+// The Web Audio chain is only built when the user actually uses EQ, volume boost or audio delay.
+// Normal playback stays on the browser's own audio path, which is the most reliable one.
+let processingWanted = false;
 let audioDelay = 0;   // seconds, 0..2
 
 const MAX_DELAY = 2;
@@ -64,6 +67,7 @@ function wire() {
 }
 
 export async function applyEqualizer() {
+  if (!ctx && !processingWanted) return;
   const ok = await ensureAudioChain();
   if (!ok) return;
   wire();
@@ -90,6 +94,7 @@ export function setEqualizerEnabled(on) {
 export function setVolumeLevel(lvl) {
   const v = getVideoEl();
   const l = Math.max(0, Math.min(2, Number(lvl) || 0));
+  if (l > 1) requestProcessing();
   level = l;
   v.volume = Math.min(1, l);
   boost = Math.max(1, l);
@@ -114,6 +119,7 @@ export function getVolumeLevel() { return level; }
 /** Audio delay in seconds (0..2). Positive values make the sound come later. */
 export function setAudioDelay(sec) {
   audioDelay = Math.max(0, Math.min(MAX_DELAY, Number(sec) || 0));
+  if (audioDelay > 0) requestProcessing();
   if (delayNode) delayNode.delayTime.value = audioDelay;
   const prefs = loadPrefs();
   prefs.audioDelay = audioDelay;
@@ -121,6 +127,13 @@ export function setAudioDelay(sec) {
 }
 
 export function getAudioDelay() { return audioDelay; }
+
+/** Called when the user turns on a feature that needs the Web Audio chain. */
+export function requestProcessing() {
+  if (processingWanted) return;
+  processingWanted = true;
+  if (!ctx) ensureAudioChain().then(ok => { if (ok) wire(); });
+}
 
 export function initEqualizerUI(container) {
   container.innerHTML = '';
@@ -148,6 +161,7 @@ export function initEqualizerUI(container) {
     band.appendChild(inp); band.appendChild(lab);
     bandsWrap.appendChild(band);
     inp.oninput = () => {
+      requestProcessing();
       if (filters[i]) filters[i].gain.value = +inp.value;
       sel.value = 'Custom';
     };
@@ -166,6 +180,7 @@ export function initEqualizerUI(container) {
   sel.onchange = () => {
     const preset = PRESETS[sel.value];
     if (!preset) return;
+    if (preset.some(g => g !== 0)) requestProcessing();
     container.querySelectorAll('.eq-band input').forEach((el, i) => {
       el.value = preset[i];
       if (filters[i]) filters[i].gain.value = preset[i];
