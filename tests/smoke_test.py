@@ -308,6 +308,21 @@ def test_works_offline_after_first_visit(browser):
     ctx.close()
 
 
+
+def test_warns_when_file_has_no_decodable_audio(browser):
+    if not HAS_FFMPEG: return "skipped (no ffmpeg)"
+    silent = os.path.join(tempfile.mkdtemp(), "silent.webm")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i",
+                    "testsrc=duration=5:size=320x180:rate=25", "-an", "-c:v", "libvpx",
+                    "-b:v", "200k", silent], check=True)
+    p = Page(browser)
+    p.page.set_input_files("#fileInput", silent)
+    p.page.wait_for_timeout(3500)
+    text = p.page.locator("#toast-container").inner_text()
+    assert "No sound could be decoded" in text, text
+    p.close()
+
+
 ANDROID_UA = ("Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 "
               "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
 

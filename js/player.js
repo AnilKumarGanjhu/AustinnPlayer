@@ -250,6 +250,24 @@ function onPlay() {
   try { applyEqualizer(); } catch {}
   setPlaybackState(true);
   runUiLoop();
+  if (isMuted() || getVolumeLevel() === 0) toast('Volume is at 0%. Raise the volume to hear sound.', 'info', 5000);
+  checkAudioOnce();
+}
+
+// Browsers that count decoded audio bytes (Chromium) let us spot a file whose audio cannot be decoded.
+// Each video has its own blob URL, so the URL identifies the video (currentId can be null when opened from a file).
+let audioCheckedFor = null;
+function checkAudioOnce() {
+  const v = els.video;
+  const key = v.src;
+  if (!key || audioCheckedFor === key || typeof v.webkitAudioDecodedByteCount !== 'number') return;
+  setTimeout(() => {
+    if (audioCheckedFor === key || v.paused || v.currentTime < 1) return;
+    audioCheckedFor = key;
+    if (v.webkitAudioDecodedByteCount === 0) {
+      toast('No sound could be decoded from this file. Its audio codec (for example AC-3 or DTS) is probably not supported by this browser. Converting it to MP4 with AAC audio usually fixes it.', 'error', 9000);
+    }
+  }, 2500);
 }
 function onPause() {
   els.playPause.innerHTML = '<i class="fa-solid fa-play"></i>';
