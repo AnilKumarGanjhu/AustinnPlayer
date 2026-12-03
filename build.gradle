@@ -1,5 +1,6 @@
+
 plugins {
-    id 'com.android.application'
+    id 'com.android.application' version '8.7.3'
 }
 
 android {
@@ -27,6 +28,5 @@ android {
 }
 
 dependencies {
-    // Serves the bundled web files over https://appassets.androidplatform.net (secure origin for Web Audio, IndexedDB, etc.)
     implementation 'androidx.webkit:webkit:1.11.0'
 }
