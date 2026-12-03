@@ -26,7 +26,7 @@ public class MainActivity extends Activity {
     private static final int REQ_PICK_FILES = 1001;
 
     private WebView webView;
-    private WebChromeClient chromeClient;
+    private Chrome chromeClient;
     private WebViewAssetLoader assetLoader;
 
     private ValueCallback<Uri[]> pendingFileCallback;
@@ -80,7 +80,11 @@ public class MainActivity extends Activity {
         chromeClient = new Chrome();
         webView.setWebChromeClient(chromeClient);
 
-        webView.loadUrl(START_URL);
+        if (savedInstanceState != null) {
+            webView.restoreState(savedInstanceState);
+        } else {
+            webView.loadUrl(START_URL);
+        }
     }
 
     private class Chrome extends WebChromeClient {
@@ -143,7 +147,8 @@ public class MainActivity extends Activity {
             );
 
             webView.setVisibility(View.GONE);
-            setImmersive(true);
+
+            applyImmersiveMode(true);
         }
 
         @Override
@@ -166,11 +171,12 @@ public class MainActivity extends Activity {
             customViewCallback = null;
 
             webView.setVisibility(View.VISIBLE);
-            setImmersive(false);
+
+            applyImmersiveMode(false);
         }
     }
 
-    private void setImmersive(boolean enabled) {
+    private void applyImmersiveMode(boolean enabled) {
 
         View decor = getWindow().getDecorView();
 
@@ -251,6 +257,15 @@ public class MainActivity extends Activity {
         if (webView != null) {
             webView.onResume();
         }
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        if (webView != null) {
+            webView.saveState(outState);
+        }
+
+        super.onSaveInstanceState(outState);
     }
 
     @Override
