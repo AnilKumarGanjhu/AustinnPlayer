@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#0f1115" />
+  <title>StreamVault — Professional Video Player</title>
+  <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="vendor/inter/inter.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/sidebar.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/player.css" />
+  <link rel="stylesheet" href="css/controls.css" />
+  <link rel="stylesheet" href="css/playlist.css" />
+  <link rel="stylesheet" href="css/settings.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <div class="app-shell" id="appShell">
+    <!-- Header -->
+    <header class="app-header" id="appHeader">
+      <div class="header-left">
+        <button class="icon-btn sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar" title="Toggle Sidebar">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <a href="#" class="app-brand" data-nav="home">
+          <span class="brand-icon"><i class="fa-solid fa-play"></i></span>
+          <span class="brand-name">StreamVault</span>
+        </a>
+      </div>
+      <div class="header-center">
+        <div class="global-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" id="globalSearch" placeholder="Search videos, playlists…" aria-label="Search" />
+        </div>
+      </div>
+      <div class="header-right">
+        <button class="btn btn-primary open-video-btn" id="openVideoBtn" title="Open Video (Ctrl+O)">
+          <i class="fa-solid fa-folder-open"></i><span>Open Video</span>
+        </button>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle Theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <button class="icon-btn" data-nav="settings" aria-label="Settings" title="Settings">
+          <i class="fa-solid fa-gear"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="appSidebar">
+      <nav class="sidebar-nav" aria-label="Main Navigation">
+        <ul>
+          <li><a href="#" data-nav="home" class="active"><i class="fa-solid fa-house"></i><span>Home</span></a></li>
+          <li><a href="#" data-nav="library"><i class="fa-solid fa-photo-film"></i><span>Media Library</span></a></li>
+          <li><a href="#" data-nav="folders"><i class="fa-solid fa-folder-tree"></i><span>Folders</span></a></li>
+          <li><a href="#" data-nav="all-videos"><i class="fa-solid fa-film"></i><span>All Videos</span></a></li>
+          <li><a href="#" data-nav="recent"><i class="fa-solid fa-clock-rotate-left"></i><span>Recently Played</span></a></li>
+          <li><a href="#" data-nav="continue"><i class="fa-solid fa-forward"></i><span>Continue Watching</span></a></li>
+          <li><a href="#" data-nav="favorites"><i class="fa-solid fa-heart"></i><span>Favorites</span></a></li>
+          <li><a href="#" data-nav="playlists"><i class="fa-solid fa-list-ul"></i><span>Playlists</span></a></li>
+          <li><a href="#" data-nav="player"><i class="fa-solid fa-circle-play"></i><span>Video Player</span></a></li>
+          <li><a href="#" data-nav="settings"><i class="fa-solid fa-sliders"></i><span>Settings</span></a></li>
+          <li><a href="#" data-nav="about"><i class="fa-solid fa-circle-info"></i><span>About</span></a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="storage-indicator">
+          <div class="storage-row"><i class="fa-solid fa-database"></i><span>Library</span><strong id="sidebarVideoCount">0</strong></div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Content -->
+    <main class="app-main" id="appMain">
+      <!-- HOME DASHBOARD -->
+      <section class="view" id="view-home" data-view="home">
+        <div class="view-header">
+          <h1>Welcome back</h1>
+          <p class="muted">Your personal media library, right in the browser.</p>
+        </div>
+        <div class="stats-grid" id="statsGrid">
+          <div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-film"></i></div><div><div class="stat-value" id="statTotalVideos">0</div><div class="stat-label">Total Videos</div></div></div>
+          <div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-hourglass-half"></i></div><div><div class="stat-value" id="statWatchTime">0m</div><div class="stat-label">Watch Time</div></div></div>
+          <div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-heart"></i></div><div><div class="stat-value" id="statFavorites">0</div><div class="stat-label">Favorites</div></div></div>
+          <div class="stat-card"><div class="stat-icon"><i class="fa-solid fa-list-ul"></i></div><div><div class="stat-value" id="statPlaylists">0</div><div class="stat-label">Playlists</div></div></div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-head"><h2><i class="fa-solid fa-clock-rotate-left"></i> Recently Played</h2><a href="#" data-nav="recent" class="link">View all</a></div>
+          <div class="video-grid" id="recentGrid"></div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-head"><h2><i class="fa-solid fa-forward"></i> Continue Watching</h2><a href="#" data-nav="continue" class="link">View all</a></div>
+          <div class="video-grid" id="continueGrid"></div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-head"><h2><i class="fa-solid fa-heart"></i> Favorites</h2><a href="#" data-nav="favorites" class="link">View all</a></div>
+          <div class="video-grid" id="favoritesGrid"></div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-head"><h2><i class="fa-solid fa-film"></i> All Videos</h2><a href="#" data-nav="all-videos" class="link">View all</a></div>
+          <div class="video-grid" id="allVideosGrid"></div>
+        </div>
+      </section>
+
+      <!-- MEDIA LIBRARY -->
+      <section class="view" id="view-folders" data-view="folders" hidden>
+        <div class="view-header">
+          <h1>Folders</h1>
+          <p class="muted">Videos grouped by the folder they were imported from.</p>
+        </div>
+        <div class="folder-head" id="folderHead" hidden>
+          <button class="btn btn-ghost" id="backToFolders"><i class="fa-solid fa-arrow-left"></i> All folders</button>
+          <h2 id="folderTitle"></h2>
+          <button class="btn btn-ghost" id="removeFolderBtn" hidden><i class="fa-solid fa-trash"></i> Remove from library</button>
+        </div>
+        <div class="folder-grid" id="folderGrid"></div>
+        <div class="video-grid" id="folderVideosGrid" hidden></div>
+      </section>
+
+      <section class="view" id="view-library" data-view="library" hidden>
+        <div class="view-header">
+          <h1>Media Library</h1>
+          <p class="muted">All imported videos. Metadata persists across sessions — re-select files after reload.</p>
+        </div>
+        <div class="toolbar">
+          <div class="search-inline"><i class="fa-solid fa-magnifying-glass"></i><input type="search" id="librarySearch" placeholder="Search library…" /></div>
+          <select id="librarySort" class="select">
+            <option value="dateAdded">Date Added (newest)</option>
+            <option value="name">Name (A–Z)</option>
+            <option value="duration">Duration (longest)</option>
+            <option value="lastPlayed">Last Played</option>
+          </select>
+          <button class="btn btn-ghost" id="relinkAllBtn"><i class="fa-solid fa-link"></i> Re-link Files</button>
+          <button class="btn btn-ghost" id="importFolderBtn"><i class="fa-solid fa-folder-plus"></i> Import Folder</button>
+        </div>
+        <div class="video-grid" id="libraryGrid"></div>
+      </section>
+
+      <!-- ALL VIDEOS -->
+      <section class="view" id="view-all-videos" data-view="all-videos" hidden>
+        <div class="view-header"><h1>All Videos</h1></div>
+        <div class="video-grid" id="allVideosGrid2"></div>
+      </section>
+
+      <!-- RECENTLY PLAYED -->
+      <section class="view" id="view-recent" data-view="recent" hidden>
+        <div class="view-header"><h1>Recently Played</h1></div>
+        <div class="video-grid" id="recentGrid2"></div>
+      </section>
+
+      <!-- CONTINUE WATCHING -->
+      <section class="view" id="view-continue" data-view="continue" hidden>
+        <div class="view-header"><h1>Continue Watching</h1></div>
+        <div class="video-grid" id="continueGrid2"></div>
+      </section>
+
+      <!-- FAVORITES -->
+      <section class="view" id="view-favorites" data-view="favorites" hidden>
+        <div class="view-header"><h1>Favorites</h1></div>
+        <div class="video-grid" id="favoritesGrid2"></div>
+      </section>
+
+      <!-- PLAYLISTS -->
+      <section class="view" id="view-playlists" data-view="playlists" hidden>
+        <div class="view-header"><h1>Playlists</h1></div>
+        <div class="toolbar">
+          <button class="btn btn-primary" id="createPlaylistBtn"><i class="fa-solid fa-plus"></i> New Playlist</button>
+        </div>
+        <div class="playlist-cards" id="playlistCards"></div>
+      </section>
+
+      <!-- VIDEO PLAYER -->
+      <section class="view player-view" id="view-player" data-view="player" hidden>
+        <div class="player-workspace" id="playerWorkspace">
+          
+          <aside class="player-side-panel left-panel" id="infoPanel">
+            <div class="panel-head"><h3><i class="fa-solid fa-circle-info"></i> Video Info</h3><button class="icon-btn small" id="closeInfoPanel"><i class="fa-solid fa-xmark"></i></button></div>
+            <div class="info-content" id="videoInfoContent">
+              <p class="muted small">Load a video to see details.</p>
+            </div>
+          </aside>
+
+          <div class="player-stage" id="playerStage">
+            <div class="video-frame" id="videoFrame">
+              <!-- REMOVED crossorigin="anonymous" to fix local file blocking -->
+              <video id="video" playsinline></video>
+              <div class="player-overlay" id="playerOverlay">
+                <div class="loading-spinner" id="loadingSpinner" hidden></div>
+                <div class="unsupported-msg" id="unsupportedMsg" hidden>
+                  <i class="fa-solid fa-triangle-exclamation"></i>
+                  <h3>Cannot play this file</h3>
+                  <p id="unsupportedText">Unsupported format or codec.</p>
+                  <button class="btn btn-primary" id="relinkFromPlayer"><i class="fa-solid fa-link"></i> Re-link File</button>
+                </div>
+              </div>
+              <div class="subtitle-overlay" id="subtitleOverlay" aria-hidden="true"></div>
+              <div class="dim-layer" id="dimLayer" aria-hidden="true"></div>
+              <div class="gesture-hud" id="gestureHud" hidden></div>
+
+              <!-- Control Bar -->
+              <div class="control-bar" id="controlBar">
+                <div class="timeline-row">
+                  <span class="time current" id="currentTime">0:00</span>
+                  <div class="timeline" id="timeline" role="slider" aria-label="Seek" tabindex="0">
+                    <div class="timeline-buffered" id="timelineBuffered"></div>
+                    <div class="timeline-progress" id="timelineProgress">
+                      <span class="timeline-thumb" id="timelineThumb"></span>
+                    </div>
+                    <div class="ab-marker a" id="abMarkerA" hidden></div>
+                    <div class="ab-marker b" id="abMarkerB" hidden></div>
+                  </div>
+                  <span class="time duration" id="durationTime">0:00</span>
+                </div>
+
+                <div class="controls-row">
+                  <div class="controls-left">
+                    <button class="icon-btn" id="prevBtn" title="Previous (P)"><i class="fa-solid fa-backward-step"></i></button>
+                    <button class="icon-btn play-btn" id="playPauseBtn" title="Play/Pause (Space)"><i class="fa-solid fa-play"></i></button>
+                    <button class="icon-btn" id="stopBtn" title="Stop (S)"><i class="fa-solid fa-stop"></i></button>
+                    <button class="icon-btn" id="nextBtn" title="Next (N)"><i class="fa-solid fa-forward-step"></i></button>
+                    <button class="icon-btn" id="back5Btn" title="-5s (Left)"><i class="fa-solid fa-rotate-left"></i></button>
+                    <button class="icon-btn" id="fwd5Btn" title="+5s (Right)"><i class="fa-solid fa-rotate-right"></i></button>
+
+                    <div class="volume-group">
+                      <button class="icon-btn" id="muteBtn" title="Mute (M)"><i class="fa-solid fa-volume-high"></i></button>
+                      <input type="range" id="volumeSlider" min="0" max="2" step="0.01" value="1" class="volume-slider" aria-label="Volume" />
+                    </div>
+                  </div>
+
+                  <div class="controls-right">
+                    <div class="settings-menu-wrap">
+                      <button class="icon-btn" id="speedBtn" title="Playback Speed"><i class="fa-solid fa-gauge-high"></i><span class="mini-label" id="speedLabel">1x</span></button>
+                      <div class="dropdown" id="speedDropdown"></div>
+                    </div>
+                    <button class="icon-btn" id="subtitleBtn" title="Subtitles (C)"><i class="fa-solid fa-closed-captioning"></i></button>
+                    <button class="icon-btn" id="audioBtn" title="Audio Settings"><i class="fa-solid fa-sliders"></i></button>
+                    <div class="settings-menu-wrap"><button class="icon-btn" id="langBtn" title="Audio &amp; Subtitle Language"><i class="fa-solid fa-language"></i></button><div class="dropdown" id="langDropdown"></div></div>
+                    <button class="icon-btn" id="videoSettingsBtn" title="Video Settings"><i class="fa-solid fa-wand-magic-sparkles"></i></button>
+                    <button class="icon-btn" id="screenshotBtn" title="Screenshot"><i class="fa-solid fa-camera"></i></button>
+                    <div class="settings-menu-wrap"><button class="icon-btn" id="sleepBtn" title="Sleep Timer"><i class="fa-solid fa-bed"></i><span class="mini-label" id="sleepLabel"></span></button><div class="dropdown" id="sleepDropdown"></div></div>
+                    <button class="icon-btn" id="abBtn" title="A-B Loop"><i class="fa-solid fa-arrows-left-right"></i><span class="mini-label" id="abLabel"></span></button>
+                    <button class="icon-btn" id="pipBtn" title="Picture-in-Picture"><i class="fa-solid fa-window-restore"></i></button>
+                    <button class="icon-btn" id="theaterBtn" title="Theater Mode (T)"><i class="fa-solid fa-rectangle-list"></i></button>
+                    <button class="icon-btn" id="fullscreenBtn" title="Fullscreen (F)"><i class="fa-solid fa-expand"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="player-side-panel right-panel" id="playlistPanel">
+            <div class="panel-head"><h3><i class="fa-solid fa-list-ul"></i> Playlist</h3><button class="icon-btn small" id="closePlaylistPanel"><i class="fa-solid fa-xmark"></i></button></div>
+            <div class="playlist-actions">
+              <button class="btn btn-ghost small" id="shuffleBtn" title="Shuffle"><i class="fa-solid fa-shuffle"></i></button>
+              <button class="btn btn-ghost small" id="loopBtn" title="Loop"><i class="fa-solid fa-repeat"></i></button>
+              <button class="btn btn-ghost small" id="addToPlaylistBtn" title="Add to playlist"><i class="fa-solid fa-plus"></i></button>
+            </div>
+            <ul class="playlist-list" id="playerPlaylist"></ul>
+          </aside>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="view" id="view-settings" data-view="settings" hidden>
+        <div class="view-header"><h1>Settings</h1></div>
+        <div class="settings-grid">
+          <div class="settings-card">
+            <h3><i class="fa-solid fa-palette"></i> Appearance</h3>
+            <label class="setting-row">Theme
+              <select id="settingTheme" class="select">
+                <option value="dark">Dark</option>
+                <option value="light">Light</option>
+              </select>
+            </label>
+            <label class="setting-row">Accent Color
+              <input type="color" id="settingAccent" value="#ff7a1a" />
+            </label>
+            <label class="setting-row">Compact Mode
+              <input type="checkbox" id="settingCompact" />
+            </label>
+            <label class="setting-row">Match colors to video
+              <input type="checkbox" id="settingDynamic" checked />
+            </label>
+            <label class="setting-row">Animations
+              <input type="checkbox" id="settingAnimations" checked />
+            </label>
+          </div>
+
+          <div class="settings-card">
+            <h3><i class="fa-solid fa-play"></i> Playback</h3>
+            <label class="setting-row">Default Volume
+              <input type="range" id="settingVolume" min="0" max="1" step="0.01" value="1" />
+            </label>
+            <label class="setting-row">Default Speed
+              <select id="settingSpeed" class="select">
+                <option>0.5</option><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>2</option>
+              </select>
+            </label>
+            <label class="setting-row">Seek Interval (s)
+              <input type="number" id="settingSeek" min="1" max="60" value="5" />
+            </label>
+            <label class="setting-row">Auto Play Next
+              <input type="checkbox" id="settingAutoNext" checked />
+            </label>
+            <label class="setting-row">Remember Position
+              <input type="checkbox" id="settingRemember" checked />
+            </label>
+            <label class="setting-row">Auto-hide Controls (s)
+              <input type="number" id="settingAutoHide" min="1" max="30" value="3" />
+            </label>
+          </div>
+
+          <div class="settings-card">
+            <h3><i class="fa-solid fa-closed-captioning"></i> Subtitles</h3>
+            <label class="setting-row">Font Size
+              <input type="range" id="settingSubSize" min="12" max="48" value="22" />
+            </label>
+            <label class="setting-row">Color
+              <input type="color" id="settingSubColor" value="#ffffff" />
+            </label>
+            <label class="setting-row">Background Opacity
+              <input type="range" id="settingSubBg" min="0" max="1" step="0.05" value="0.5" />
+            </label>
+            <label class="setting-row">Position
+              <select id="settingSubPos" class="select">
+                <option value="bottom">Bottom</option><option value="middle">Middle</option><option value="top">Top</option>
+              </select>
+            </label>
+            <label class="setting-row">Delay (s)
+              <input type="number" id="settingSubDelay" min="-10" max="10" step="0.1" value="0" />
+            </label>
+          </div>
+
+          <div class="settings-card">
+            <h3><i class="fa-solid fa-keyboard"></i> Keyboard Shortcuts</h3>
+            <div id="shortcutList" class="shortcut-list"></div>
+            <button class="btn btn-ghost" id="restoreDefaultsBtn"><i class="fa-solid fa-rotate-left"></i> Restore Defaults</button>
+          </div>
+
+          <div class="settings-card">
+            <h3><i class="fa-solid fa-database"></i> Data</h3>
+            <p class="muted small">Metadata stored locally in IndexedDB. Video files never uploaded.</p>
+            <button class="btn btn-ghost" id="clearHistoryBtn"><i class="fa-solid fa-eraser"></i> Clear History</button>
+            <button class="btn btn-danger" id="clearAllBtn"><i class="fa-solid fa-trash"></i> Clear All Data</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section class="view" id="view-about" data-view="about" hidden>
+        <div class="view-header"><h1>About StreamVault</h1></div>
+        <div class="about-card">
+          <div class="about-brand"><span class="brand-icon big"><i class="fa-solid fa-play"></i></span><h2>StreamVault</h2></div>
+          <p>A professional, privacy-first video player built with HTML5, CSS3 and Vanilla JavaScript. No servers, no tracking — your videos stay on your device.</p>
+          <ul class="about-features">
+            <li><i class="fa-solid fa-check"></i> Local file playback (MP4, WebM, OGG)</li>
+            <li><i class="fa-solid fa-check"></i> 10-band equalizer &amp; audio manager</li>
+            <li><i class="fa-solid fa-check"></i> Subtitle support (SRT &amp; VTT)</li>
+            <li><i class="fa-solid fa-check"></i> Playlists, favorites &amp; history</li>
+            <li><i class="fa-solid fa-check"></i> Screenshot &amp; video effects</li>
+            <li><i class="fa-solid fa-check"></i> Keyboard shortcuts &amp; PiP</li>
+          </ul>
+          <p class="muted small">Version 1.0.0 · Browser compatibility: Chrome, Edge, Firefox, Safari (latest).</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="context-menu" id="contextMenu" role="menu" hidden></div>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" id="modal" role="dialog" aria-modal="true">
+      <div class="modal-head"><h3 id="modalTitle"></h3><button class="icon-btn small" id="modalClose"><i class="fa-solid fa-xmark"></i></button></div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <!-- Hidden file inputs -->
+  <input type="file" id="fileInput" accept="video/*,.mp4,.webm,.ogg" multiple hidden />
+  <input type="file" id="subtitleInput" accept=".srt,.vtt" hidden />
+  <input type="file" id="folderInput" webkitdirectory multiple hidden />
+  <input type="file" id="relinkInput" accept="video/*,.mp4,.webm,.ogg" hidden />
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

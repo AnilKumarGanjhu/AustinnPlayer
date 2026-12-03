@@ -1,0 +1,26 @@
+.playlist-actions { display: flex; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+.playlist-list { flex: 1; overflow-y: auto; padding: 8px; }
+.playlist-list li {
+  display: flex; align-items: center; gap: 10px;
+  padding: .55rem .6rem; border-radius: var(--radius-sm);
+  cursor: pointer; color: var(--text-dim); font-size: .8rem;
+  transition: background var(--transition);
+}
+.playlist-list li:hover { background: var(--bg-hover); color: var(--text); }
+.playlist-list li.current { background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent); font-weight: 600; }
+.playlist-list li .pl-index { width: 20px; text-align: center; font-variant-numeric: tabular-nums; opacity: .7; }
+.playlist-list li .pl-title { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.playlist-list li .pl-dur { font-size: .7rem; opacity: .7; }
+.playlist-list li.dragging { opacity: .4; }
+.playlist-list li.drag-over { border-top: 2px solid var(--accent); }
+
+.playlist-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.playlist-card {
+  background: var(--bg-elevated); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px; cursor: pointer;
+  transition: transform var(--transition), border-color var(--transition);
+}
+.playlist-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+.playlist-card h3 { margin: 0 0 4px; font-size: .95rem; }
+.playlist-card p { margin: 0; font-size: .78rem; color: var(--text-dim); }
+.playlist-card .pc-actions { display: flex; gap: 6px; margin-top: 12px; }

@@ -1,0 +1,37 @@
+.app-sidebar {
+  grid-area: sidebar;
+  background: var(--bg-elevated);
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction: column; justify-content: space-between;
+  overflow: hidden; z-index: 60;
+  transition: width var(--transition);
+}
+.sidebar-nav { padding: 12px 10px; overflow-y: auto; flex: 1; }
+.sidebar-nav ul { display: flex; flex-direction: column; gap: 2px; }
+.sidebar-nav a {
+  display: flex; align-items: center; gap: .75rem;
+  padding: .65rem .75rem; border-radius: var(--radius-sm);
+  color: var(--text-dim); font-weight: 500; font-size: .88rem;
+  transition: background var(--transition), color var(--transition);
+  white-space: nowrap;
+}
+.sidebar-nav a:hover { background: var(--bg-hover); color: var(--text); }
+.sidebar-nav a.active { background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent); font-weight: 600; }
+.sidebar-nav a i { width: 20px; text-align: center; font-size: 1rem; flex-shrink: 0; }
+
+.sidebar-footer { padding: 12px; border-top: 1px solid var(--border); }
+.storage-row { display: flex; align-items: center; gap: .5rem; font-size: .8rem; color: var(--text-dim); }
+.storage-row strong { margin-left: auto; color: var(--text); }
+
+/* Collapsed mode */
+.app-shell.sidebar-collapsed .sidebar-nav a span,
+.app-shell.sidebar-collapsed .brand-name,
+.app-shell.sidebar-collapsed .sidebar-footer { display: none; }
+.app-shell.sidebar-collapsed .sidebar-nav a { justify-content: center; }
+.app-shell.sidebar-collapsed .app-brand { justify-content: center; }
+
+/* Mobile backdrop */
+.sidebar-backdrop {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,.5); z-index: 55;
+}

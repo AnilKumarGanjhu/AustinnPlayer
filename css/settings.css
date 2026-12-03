@@ -1,0 +1,37 @@
+.settings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.settings-card {
+  background: var(--bg-elevated); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 18px;
+}
+.settings-card h3 { display: flex; align-items: center; gap: .5rem; margin-bottom: 14px; }
+.setting-row {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; padding: .55rem 0; font-size: .85rem; color: var(--text-dim);
+  border-bottom: 1px solid var(--border);
+}
+.setting-row:last-child { border-bottom: none; }
+.setting-row input[type="range"] { width: 120px; }
+.setting-row input[type="number"] { width: 80px; }
+
+.shortcut-list { max-height: 220px; overflow-y: auto; margin-bottom: 12px; }
+.shortcut-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: .4rem 0; font-size: .82rem; border-bottom: 1px solid var(--border);
+}
+.shortcut-row kbd {
+  background: var(--bg-elevated-2); border: 1px solid var(--border-strong);
+  border-radius: 6px; padding: .15rem .45rem; font-size: .75rem; font-family: inherit;
+  color: var(--text);
+}
+.shortcut-row .shortcut-capture { color: var(--accent); font-size: .78rem; cursor: pointer; }
+.shortcut-row .shortcut-capture:hover { text-decoration: underline; }
+
+.about-card {
+  background: var(--bg-elevated); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 28px; max-width: 720px;
+}
+.about-brand { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.about-brand h2 { margin: 0; font-size: 1.5rem; }
+.about-features { margin: 16px 0; display: grid; gap: 8px; }
+.about-features li { display: flex; align-items: center; gap: .6rem; font-size: .88rem; }
+.about-features i { color: var(--success); }

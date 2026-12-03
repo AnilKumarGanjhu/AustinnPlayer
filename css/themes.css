@@ -1,0 +1,11 @@
+/* Additional accent theming support */
+[data-accent="orange"] { --accent: #ff7a1a; --accent-hover: #ff8f3d; }
+[data-accent="blue"] { --accent: #3b82f6; --accent-hover: #60a5fa; --accent-contrast: #fff; }
+[data-accent="green"] { --accent: #22c55e; --accent-hover: #4ade80; --accent-contrast: #06210f; }
+[data-accent="purple"] { --accent: #a855f7; --accent-hover: #c084fc; --accent-contrast: #fff; }
+[data-accent="red"] { --accent: #ef4444; --accent-hover: #f87171; --accent-contrast: #fff; }
+[data-accent="cyan"] { --accent: #06b6d4; --accent-hover: #22d3ee; --accent-contrast: #04222a; }
+
+body.compact .video-info { padding: 8px 10px; }
+body.compact .section-block { margin-bottom: 20px; }
+body.compact .app-main { padding: 14px; }

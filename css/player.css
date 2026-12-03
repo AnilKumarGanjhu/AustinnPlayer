@@ -1,0 +1,98 @@
+.player-view { height: 100%; }
+.player-workspace {
+  display: grid;
+  grid-template-columns: 0 1fr 0;
+  gap: 0;
+  height: calc(100vh - var(--header-h) - 40px);
+  transition: grid-template-columns var(--transition);
+}
+.player-workspace.show-info { grid-template-columns: 280px 1fr 0; }
+.player-workspace.show-playlist { grid-template-columns: 0 1fr 280px; }
+.player-workspace.show-info.show-playlist { grid-template-columns: 280px 1fr 280px; }
+
+.player-side-panel {
+  background: var(--bg-elevated); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column;
+  min-width: 0;
+}
+.left-panel { margin-right: 12px; }
+.right-panel { margin-left: 12px; }
+.player-workspace:not(.show-info) .left-panel,
+.player-workspace:not(.show-playlist) .right-panel { display: none; }
+
+.panel-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+.panel-head h3 { margin: 0; font-size: .9rem; display: flex; gap: .5rem; align-items: center; }
+
+.info-content { padding: 14px; overflow-y: auto; font-size: .8rem; }
+.info-content .info-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--border); gap: 10px; }
+.info-content .info-row span:first-child { color: var(--text-dim); flex-shrink: 0; }
+.info-content .info-row span:last-child { text-align: right; word-break: break-word; }
+
+.player-stage {
+  grid-column: 2; /* always the centre track, even when side panels are hidden */
+  background: var(--video-bg);
+  border-radius: var(--radius);
+  overflow: hidden;
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  min-width: 0;
+}
+.video-frame {
+  position: relative; width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  background: #000;
+}
+.video-frame video {
+  max-width: 100%; max-height: 100%; width: 100%; height: 100%;
+  object-fit: contain; background: #000;
+}
+.video-frame video.fill { object-fit: cover; }
+.video-frame video.zoom { transform: scale(1.15); }
+
+.player-overlay { position: absolute; inset: 0; pointer-events: none; display: flex; align-items: center; justify-content: center; }
+.loading-spinner {
+  width: 48px; height: 48px; border-radius: 50%;
+  border: 4px solid rgba(255,255,255,.15); border-top-color: var(--accent);
+  animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.unsupported-msg {
+  pointer-events: auto; text-align: center; color: #fff; padding: 24px;
+  background: rgba(0,0,0,.7); border-radius: var(--radius); max-width: 320px;
+}
+.unsupported-msg i { font-size: 2rem; color: var(--accent); margin-bottom: .5rem; }
+
+.subtitle-overlay {
+  position: absolute; left: 0; right: 0;
+  bottom: 90px; text-align: center; pointer-events: none;
+  padding: 0 10%; transition: bottom var(--transition);
+}
+.subtitle-overlay.top { top: 20px; bottom: auto; }
+.subtitle-overlay.middle { top: 50%; transform: translateY(-50%); bottom: auto; }
+.subtitle-overlay .cue {
+  display: inline-block; padding: .2em .6em; margin: 2px 0;
+  background: rgba(0,0,0,.6); color: #fff; border-radius: 4px;
+  line-height: 1.35; font-weight: 600;
+}
+
+/* Theater mode */
+.player-view.theater .player-workspace { grid-template-columns: 0 1fr 0; }
+.player-view.theater .player-side-panel { display: none; }
+.player-view.theater { position: fixed; inset: 0; z-index: 300; background: var(--bg); padding: 0; }
+.player-view.theater .player-workspace { height: 100vh; }
+.player-view.theater .player-stage { border-radius: 0; }
+
+/* Fullscreen */
+.video-frame:fullscreen { width: 100vw; height: 100vh; }
+.video-frame:fullscreen video { max-height: 100vh; }
+
+/* Touch gestures */
+.video-frame { touch-action: none; }
+.dim-layer { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 2; }
+.gesture-hud {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 6;
+  display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 12px;
+  background: rgba(0, 0, 0, .65); color: #fff; font-weight: 700; font-size: 1rem;
+  white-space: nowrap; pointer-events: none;
+}
+.gesture-hud[hidden] { display: none; }
