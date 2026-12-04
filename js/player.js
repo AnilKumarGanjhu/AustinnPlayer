@@ -328,7 +328,8 @@ export async function openVideoById(id, queue = null, index = -1) {
 
   // IMPORTANT: no `await` may run before the file picker / play() below.
   // Browsers only allow a file picker or autoplay inside the original click.
-  let url = getObjectURL(id);
+    // Only the Android app needs an await here; browsers keep the picker in the click.
+  let url = getObjectURL(id) || (isNativeApp ? await nativeUrlFor(id) : null);
   if (!url) {
     // After a reload: use the stored file handle if there is one, otherwise ask for the file.
     const file = await fileFromHandle(id);
