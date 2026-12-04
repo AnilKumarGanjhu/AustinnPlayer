@@ -2,6 +2,7 @@ import { $, $$, loadPrefs, savePrefs, toast, debounce } from './utils.js';
 import { initPlayer, openFilesAsQueue, openVideoById, toggleFullscreen, toggleTheater } from './player.js';
 import { initMediaLibrary, refresh, card, renderStats, renderFolders, wireFolderViews } from './media-library.js';
 import { initPWA } from './pwa.js';
+import { isNativeApp, syncDeviceVideos, initNativeLibrary } from './native-library.js';
 import { initPlaylistManager, openModal, closeModal } from './playlist.js';
 import { initSettings } from './settings.js';
 import { initKeyboardShortcuts } from './keyboard-shortcuts.js';
@@ -63,7 +64,8 @@ function initNavigation() {
 function initFileOpeners() {
   const openBtn = $('#openVideoBtn');
   const fileInput = $('#fileInput');
-  openBtn.onclick = () => FS_SUPPORTED ? openWithPicker() : fileInput.click();
+    // In the Android app the phone's library replaces the file picker.
+  openBtn.onclick = () => isNativeApp ? syncDeviceVideos() : (FS_SUPPORTED ? openWithPicker() : fileInput.click());
 
   const folderBtn = $('#importFolderBtn');
   const folderInput = $('#folderInput');
