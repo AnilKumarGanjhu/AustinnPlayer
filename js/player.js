@@ -12,6 +12,13 @@ import { initMediaSession, setMediaMetadata, setPlaybackState } from './media-se
 import { fileFromHandle, rememberHandles } from './fs-access.js';
 import { bindDropdown, renderMenu } from './dropdown.js';
 import { applyVideoTheme } from './dynamic-theme.js';
+import { isNativeApp } from './native-library.js';
+// Videos from the phone library are streamed by the Android app from this address.
+const NATIVE_MEDIA = 'https://appassets.androidplatform.net/media/';
+async function nativeUrlFor(id) {
+  const rec = await db.getVideo(id);
+  return rec?.nativeId ? NATIVE_MEDIA + rec.nativeId : null;
+}
 import { initGestures, wasRecentTouch } from './gestures.js';
 import { initVideoEffects, applyVideoEffects } from './video-effects.js';
 import { captureScreenshot } from './screenshot.js';
