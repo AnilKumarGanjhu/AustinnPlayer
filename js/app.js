@@ -69,7 +69,7 @@ function initFileOpeners() {
 
   const folderBtn = $('#importFolderBtn');
   const folderInput = $('#folderInput');
-  if (folderBtn) folderBtn.onclick = () => FOLDER_SUPPORTED ? importFolderWithPicker() : folderInput.click();
+  if (folderBtn) folderBtn.onclick = () => isNativeApp ? syncDeviceVideos() : (FOLDER_SUPPORTED ? importFolderWithPicker() : folderInput.click());
   if (folderInput) folderInput.onchange = async () => {
     const files = Array.from(folderInput.files || []);
     folderInput.value = '';
@@ -228,6 +228,7 @@ async function boot() {
   await initMediaLibrary();
   wireFolderViews();
   initPWA();
+  initNativeLibrary();
   await refresh();
   navigate('home');
   // Icon-only buttons get their tooltip as an accessible name for screen readers.
